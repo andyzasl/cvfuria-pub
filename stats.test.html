@@ -1064,18 +1064,25 @@
     }
 
     .match-meta-left {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px 8px;
-      flex-wrap: wrap;
-      min-width: 0;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .match-venue-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      display: inline;
       color: var(--text-secondary);
+      text-align: right;
+      min-width: 0;
+    }
+
+    .match-venue-inline .icon {
+      display: inline-block;
+      vertical-align: -2px;
+      margin-right: 4px;
+      color: var(--text-muted);
     }
 
     .match-side-tag {
@@ -1127,9 +1134,10 @@
     }
 
     .match-score-center {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       min-width: 48px;
       flex-shrink: 0;
     }
@@ -1382,6 +1390,11 @@
         grid-template-columns: 1fr auto 1fr;
         gap: 6px;
         font-size: 12px;
+      }
+
+      .match-score-center {
+        min-width: 0;
+        gap: 3px;
       }
 
       .match-team-local,
@@ -5574,23 +5587,20 @@
 
         item.innerHTML = `
           <div class="match-header">
-            <span class="match-meta-left">
-              <span>J${m.jornada} · ${m.date}${m.time ? ' · ' + m.time : ' · TBA'}</span>
-              ${m.venue ? `<span class="match-venue-inline">${PIN_ICON} ${m.venue}</span>` : ''}
-            </span>
-            <span class="match-side-tag">${m.is_home ? 'Home' : 'Away'}</span>
+            <span class="match-meta-left">J${m.jornada} · ${m.date}${m.time ? ' · ' + m.time : ' · TBA'}</span>
+            ${m.venue ? `<span class="match-venue-inline">${PIN_ICON}${m.venue}</span>` : ''}
           </div>
           <div class="match-score-row">
             <div class="match-team-local">
               ${locShield ? `<img src="${locShield}" class="team-mini-shield" alt="">` : ''}
               <span class="match-team-name">${m.local_team}</span>
-              <span class="home-away-tag">H</span>
             </div>
             <div class="match-score-center">
+              <span class="home-away-tag">H</span>
               <span class="match-vs-center">vs</span>
+              <span class="home-away-tag">A</span>
             </div>
             <div class="match-team-visitor">
-              <span class="home-away-tag">A</span>
               <span class="match-team-name">${m.visitor_team}</span>
               ${visShield ? `<img src="${visShield}" class="team-mini-shield" alt="">` : ''}
             </div>
