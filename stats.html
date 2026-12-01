@@ -1526,7 +1526,7 @@
   <!-- Embedded Live Snapshot Data -->
   <script id="initial-stats" type="application/json">
 {
-  "generated_at": "2026-11-30T22:30:11.160165+00:00",
+  "generated_at": "2026-12-01T13:28:02.320216+00:00",
   "teams": [
     {
       "team_name": "CV FURIA",
@@ -2082,6 +2082,126 @@
           "time": "16:00",
           "is_home": true,
           "opponent": "CV GANDÍA",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 15,
+          "date": "2027-01-24",
+          "time": "12:00",
+          "is_home": false,
+          "opponent": "CV TORRENT - B",
+          "venue": "C.e. Toll L,alberca (torrent) Pista 3",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 16,
+          "date": "2027-01-30",
+          "time": "18:30",
+          "is_home": true,
+          "opponent": "CV ALTAMIRA VLC GARBI",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 17,
+          "date": "2027-02-14",
+          "time": "11:00",
+          "is_home": false,
+          "opponent": "SD UPV (ALCOY)",
+          "venue": "Pab. Georgina Blanes (upv Alcoy)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 18,
+          "date": "2027-02-20",
+          "time": "18:30",
+          "is_home": true,
+          "opponent": "CV ALBAL",
+          "venue": "Meta Club Deportivo (massanassa)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 19,
+          "date": "2027-02-27",
+          "time": "18:00",
+          "is_home": false,
+          "opponent": "CV GANDÍA",
+          "venue": "Pab. El Raval (gandía)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 20,
+          "date": "2027-03-06",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "VAO ONTINYENT NEGRO",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 21,
+          "date": "2027-03-13",
+          "time": "16:00",
+          "is_home": false,
+          "opponent": "VAO ONTINYENT BLANC",
+          "venue": "Pab.mun. Ontinyent",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 22,
+          "date": "2027-03-17",
+          "time": null,
+          "is_home": true,
+          "opponent": "CHESTE VOLEIBOL",
+          "venue": "C.e. Cheste",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 23,
+          "date": "2027-04-10",
+          "time": "16:00",
+          "is_home": false,
+          "opponent": "CV VALENCIA SEIS TRES",
+          "venue": "Meta Club Deportivo (massanassa)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 24,
+          "date": "2027-04-17",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "ENOVA NOU VOLEI ALZIRA",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 25,
+          "date": "2027-04-24",
+          "time": "18:00",
+          "is_home": false,
+          "opponent": "CV CULLERA",
+          "venue": "Pab. Mun. Cullera",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 26,
+          "date": "2027-05-01",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "NOU ALGEMESÍ VISCOCONFORT",
           "venue": "Pab. Parque Central (valencia)",
           "score": "",
           "set_scores": ""
@@ -4662,7 +4782,7 @@
             <div class="detail-box">
               <div class="detail-box-label">Match Record</div>
               <div class="detail-box-val" style="color:var(--green);">${wins}W - ${losses}L <span style="font-size:11px; color:var(--text-muted); font-weight:normal;">(${s.win_rate}%)</span></div>
-              <div class="detail-box-sub">${s.pg3}x (3-0/1) · ${s.pg2}x (3-2) · ${s.pp1}x (2-3) · ${s.pp0}x (0-3)</div>
+              <div class="detail-box-sub">${s.pg3}x (3-0/1) · ${s.pg2}x (3-2) · ${s.pp1}x (2-3) · ${s.pp0}x (0-3/1)</div>
             </div>
             <div class="detail-box">
               <div class="detail-box-label">Sets (SF / SC)</div>
@@ -4691,14 +4811,15 @@
               </div>
               <div class="team-mini-matches-list">
                 ${teamMatches.map(m => {
-                  const isHome = m.local_team && m.local_team.toUpperCase().includes(s.team.toUpperCase());
+                  const teamNorm = (s.team || '').trim().toUpperCase();
+                  const isHome = m.local_team && m.local_team.trim().toUpperCase() === teamNorm;
                   const locShield = getTeamShield(m.local_team);
                   const visShield = getTeamShield(m.visitor_team);
-                  const locWon = m.winner ? (m.winner.toUpperCase() === m.local_team.toUpperCase()) : (m.local_sets > m.visitor_sets);
-                  const visWon = m.winner ? (m.winner.toUpperCase() === m.visitor_team.toUpperCase()) : (m.visitor_sets > m.local_sets);
+                  const locWon = m.winner ? (m.winner.trim().toUpperCase() === m.local_team.trim().toUpperCase()) : (m.local_sets > m.visitor_sets);
+                  const visWon = m.winner ? (m.winner.trim().toUpperCase() === m.visitor_team.trim().toUpperCase()) : (m.visitor_sets > m.local_sets);
                   let won = false;
                   if (m.winner) {
-                    won = m.winner.toUpperCase().includes(s.team.toUpperCase());
+                    won = m.winner.trim().toUpperCase() === teamNorm;
                   } else if (m.local_sets !== undefined && m.visitor_sets !== undefined) {
                     won = isHome ? (m.local_sets > m.visitor_sets) : (m.visitor_sets > m.local_sets);
                   }
@@ -4948,6 +5069,7 @@
           vA = a[currentSort.column] ?? 0;
           vB = b[currentSort.column] ?? 0;
         }
+        if (vA === vB) return (a.pos ?? 0) - (b.pos ?? 0);
         return currentSort.asc ? (vA > vB ? 1 : -1) : (vA < vB ? 1 : -1);
       });
 
@@ -5069,12 +5191,12 @@
           if (!m.score) return false;
           const loc = (m.local_team || '').trim().toUpperCase();
           const vis = (m.visitor_team || '').trim().toUpperCase();
-          return loc === tNorm || vis === tNorm || loc.includes(tNorm) || vis.includes(tNorm);
+          return loc === tNorm || vis === tNorm;
         });
       } else {
         // Fallback for our team from played_matches
         const our = teamData.our_stats ? teamData.our_stats.team : 'CV FURIA';
-        if (tNorm.includes('FURIA') || our.toUpperCase().includes(tNorm)) {
+        if (tNorm === our.trim().toUpperCase() || tNorm.includes('FURIA')) {
           matches = (teamData.played_matches || []).map(m => ({
             jornada: m.jornada,
             date: m.date,
@@ -5217,7 +5339,7 @@
       const ourTeamName = teamData?.our_stats?.team || 'CV FURIA';
       if (!teamName || teamName === ourTeamName || teamName === 'our' || teamName === 'all') {
         selectedUpcomingTeam = null;
-        currentMatchTeamFilter = ourTeamName;
+        currentMatchTeamFilter = 'our';
       } else {
         selectedUpcomingTeam = teamName;
         currentMatchTeamFilter = teamName;
@@ -5286,10 +5408,11 @@
         let wins = 0;
         let losses = 0;
         matchesToRender.forEach(m => {
-          const isHome = m.local_team && m.local_team.toUpperCase().includes(targetTeamName.toUpperCase());
+          const tNorm = targetTeamName.trim().toUpperCase();
+          const isHome = m.local_team && m.local_team.trim().toUpperCase() === tNorm;
           let won = false;
           if (m.winner) {
-            won = m.winner.toUpperCase().includes(targetTeamName.toUpperCase());
+            won = m.winner.trim().toUpperCase() === tNorm;
           } else if (m.local_sets !== undefined && m.visitor_sets !== undefined) {
             won = isHome ? (m.local_sets > m.visitor_sets) : (m.visitor_sets > m.local_sets);
           }
@@ -5360,12 +5483,13 @@
           `;
         } else {
           // Team-focused match card
-          const isHome = m.local_team && m.local_team.toUpperCase().includes(targetTeamName.toUpperCase());
-          const locWon = m.winner ? (m.winner.toUpperCase() === m.local_team.toUpperCase()) : (m.local_sets > m.visitor_sets);
-          const visWon = m.winner ? (m.winner.toUpperCase() === m.visitor_team.toUpperCase()) : (m.visitor_sets > m.local_sets);
+          const tNorm = targetTeamName.trim().toUpperCase();
+          const isHome = m.local_team && m.local_team.trim().toUpperCase() === tNorm;
+          const locWon = m.winner ? (m.winner.trim().toUpperCase() === m.local_team.trim().toUpperCase()) : (m.local_sets > m.visitor_sets);
+          const visWon = m.winner ? (m.winner.trim().toUpperCase() === m.visitor_team.trim().toUpperCase()) : (m.visitor_sets > m.local_sets);
           let won = false;
           if (m.winner) {
-            won = m.winner.toUpperCase().includes(targetTeamName.toUpperCase());
+            won = m.winner.trim().toUpperCase() === tNorm;
           } else if (m.local_sets !== undefined && m.visitor_sets !== undefined) {
             won = isHome ? (m.local_sets > m.visitor_sets) : (m.visitor_sets > m.local_sets);
           }
@@ -5413,18 +5537,20 @@
           const loc = (m.local_team || '').trim().toUpperCase();
           const vis = (m.visitor_team || '').trim().toUpperCase();
           if (loc === 'DESCANSA' || vis === 'DESCANSA') return false;
-          return loc === tNorm || vis === tNorm || loc.includes(tNorm) || vis.includes(tNorm);
+          return loc === tNorm || vis === tNorm;
         });
 
         // Sort upcoming matches by date and time
         const sorted = [...unplayed].sort((a, b) => {
           const dtA = (a.date || '') + ' ' + (a.time || '');
           const dtB = (b.date || '') + ' ' + (b.time || '');
-          return dtA.localeCompare(dtB);
+          const cmp = dtA.localeCompare(dtB);
+          if (cmp !== 0) return cmp;
+          return (a.jornada || 0) - (b.jornada || 0);
         });
 
         return sorted.map(m => {
-          const isHome = m.local_team && m.local_team.trim().toUpperCase().includes(tNorm);
+          const isHome = m.local_team && m.local_team.trim().toUpperCase() === tNorm;
           const opp = isHome ? m.visitor_team : m.local_team;
           return {
             jornada: m.jornada,
@@ -5483,7 +5609,7 @@
         return;
       }
 
-      upcomingMatches.slice(0, 5).forEach(m => {
+      upcomingMatches.forEach(m => {
         const item = document.createElement('div');
         item.className = 'match-item';
         const locShield = getTeamShield(m.local_team);

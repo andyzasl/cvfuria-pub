@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:30:11.160165+00:00",
+  "generated_at": "2026-12-01T13:28:02.320216+00:00",
   "teams": [
     {
       "team_name": "CV FURIA",
@@ -555,6 +555,126 @@
           "time": "16:00",
           "is_home": true,
           "opponent": "CV GANDÍA",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 15,
+          "date": "2027-01-24",
+          "time": "12:00",
+          "is_home": false,
+          "opponent": "CV TORRENT - B",
+          "venue": "C.e. Toll L,alberca (torrent) Pista 3",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 16,
+          "date": "2027-01-30",
+          "time": "18:30",
+          "is_home": true,
+          "opponent": "CV ALTAMIRA VLC GARBI",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 17,
+          "date": "2027-02-14",
+          "time": "11:00",
+          "is_home": false,
+          "opponent": "SD UPV (ALCOY)",
+          "venue": "Pab. Georgina Blanes (upv Alcoy)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 18,
+          "date": "2027-02-20",
+          "time": "18:30",
+          "is_home": true,
+          "opponent": "CV ALBAL",
+          "venue": "Meta Club Deportivo (massanassa)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 19,
+          "date": "2027-02-27",
+          "time": "18:00",
+          "is_home": false,
+          "opponent": "CV GANDÍA",
+          "venue": "Pab. El Raval (gandía)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 20,
+          "date": "2027-03-06",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "VAO ONTINYENT NEGRO",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 21,
+          "date": "2027-03-13",
+          "time": "16:00",
+          "is_home": false,
+          "opponent": "VAO ONTINYENT BLANC",
+          "venue": "Pab.mun. Ontinyent",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 22,
+          "date": "2027-03-17",
+          "time": null,
+          "is_home": true,
+          "opponent": "CHESTE VOLEIBOL",
+          "venue": "C.e. Cheste",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 23,
+          "date": "2027-04-10",
+          "time": "16:00",
+          "is_home": false,
+          "opponent": "CV VALENCIA SEIS TRES",
+          "venue": "Meta Club Deportivo (massanassa)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 24,
+          "date": "2027-04-17",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "ENOVA NOU VOLEI ALZIRA",
+          "venue": "Pab. Parque Central (valencia)",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 25,
+          "date": "2027-04-24",
+          "time": "18:00",
+          "is_home": false,
+          "opponent": "CV CULLERA",
+          "venue": "Pab. Mun. Cullera",
+          "score": "",
+          "set_scores": ""
+        },
+        {
+          "jornada": 26,
+          "date": "2027-05-01",
+          "time": "16:00",
+          "is_home": true,
+          "opponent": "NOU ALGEMESÍ VISCOCONFORT",
           "venue": "Pab. Parque Central (valencia)",
           "score": "",
           "set_scores": ""
