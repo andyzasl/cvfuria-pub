@@ -834,6 +834,10 @@
       color: var(--text-primary);
     }
 
+    .team-mini-match .set-chips {
+      justify-content: flex-start;
+    }
+
     /* Points Chart */
     .chart-container {
       display: flex;
@@ -4927,6 +4931,7 @@
                         <span>${m.local_team} vs ${m.visitor_team}</span>
                         <span class="tabular">${m.score || '-'}</span>
                       </div>
+                      ${renderSetChips(m.set_scores)}
                     </div>
                   `;
                 }).join('')}
@@ -5425,6 +5430,16 @@
       scrollToUpcoming(teamName);
     }
 
+    function renderSetChips(setScores) {
+      const chipsHtml = (setScores || '')
+        .replace(/[()]/g, '')
+        .split('/')
+        .filter(Boolean)
+        .map((score, i) => `<span class="set-chip">S${i + 1}: ${score.trim()}</span>`)
+        .join('');
+      return chipsHtml ? `<div class="set-chips">${chipsHtml}</div>` : '';
+    }
+
     function renderFilteredMatches() {
       const teamData = getActiveTeamData();
       const container = document.getElementById('matches-container');
@@ -5477,13 +5492,6 @@
         const item = document.createElement('div');
         item.className = 'match-item';
 
-        const chipsHtml = (m.set_scores || '')
-          .replace(/[()]/g, '')
-          .split('/')
-          .filter(Boolean)
-          .map((score, i) => `<span class="set-chip">S${i + 1}: ${score.trim()}</span>`)
-          .join('');
-
         const locShield = getTeamShield(m.local_team);
         const visShield = getTeamShield(m.visitor_team);
         const tNorm = targetTeamName.trim().toUpperCase();
@@ -5519,7 +5527,7 @@
               ${visShield ? `<img src="${visShield}" class="team-mini-shield" alt="">` : ''}
             </div>
           </div>
-          ${chipsHtml ? `<div class="set-chips">${chipsHtml}</div>` : ''}
+          ${renderSetChips(m.set_scores)}
         `;
         container.appendChild(item);
       });
