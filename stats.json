@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:55:32.050742+00:00",
+  "generated_at": "2026-12-28T19:59:37.862865+00:00",
   "teams": [
     {
       "team_name": "CV FURIA",
@@ -1620,10 +1620,10 @@
         {
           "jornada": 13,
           "date": "2027-01-09",
-          "time": "18:00",
-          "local_team": "ENOVA NOU VOLEI ALZIRA",
-          "visitor_team": "CV ALTAMIRA VLC GARBI",
-          "venue": "Palau D,esports (alzira)",
+          "time": "17:00",
+          "local_team": "VAO ONTINYENT BLANC",
+          "visitor_team": "CV GANDÍA",
+          "venue": "Pab.mun. Ontinyent (pista Derecha)",
           "score": "",
           "set_scores": ""
         },
@@ -1631,9 +1631,9 @@
           "jornada": 13,
           "date": "2027-01-09",
           "time": "18:00",
-          "local_team": "VAO ONTINYENT BLANC",
-          "visitor_team": "CV GANDÍA",
-          "venue": "Pab.mun. Ontinyent",
+          "local_team": "ENOVA NOU VOLEI ALZIRA",
+          "visitor_team": "CV ALTAMIRA VLC GARBI",
+          "venue": "Palau D,esports (alzira)",
           "score": "",
           "set_scores": ""
         },
