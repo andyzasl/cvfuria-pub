@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:10:22.104877+00:00",
+  "generated_at": "2027-01-02T16:15:03.202712+00:00",
   "teams": [
     {
       "team_name": "CV FURIA",
@@ -2990,7 +2990,7 @@
         {
           "jornada": 1,
           "date": "2027-01-09",
-          "time": null,
+          "time": "19:00",
           "local_team": "VAO ONTINYENT",
           "visitor_team": "POLANENS SANTA POLA",
           "venue": "Pab.mun. Ontinyent",
